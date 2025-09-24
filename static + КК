@@ -1,0 +1,136 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+class Date {
+private:
+    int day, month, year;
+public:
+    Date() : day(1), month(1), year(2000) {}
+    Date(int d, int m, int y) : day(d), month(m), year(y) {}
+    void setDate(int d, int m, int y) { day = d; month = m; year = y; }
+    string getDate() const {
+        return to_string(day) + "." + to_string(month) + "." + to_string(year);
+    }
+};
+
+class Address {
+private:
+    string city;
+    string street;
+    int house;
+public:
+    Address() : city("unknown"), street("unknown"), house(0) {}
+    Address(string c, string s, int h) : city(c), street(s), house(h) {}
+    void setAddress(string c, string s, int h) { city = c; street = s; house = h; }
+    string getAddress() const {
+        return city + ", " + street + " " + to_string(house);
+    }
+};
+
+class Student {
+private:
+    string lastName;
+    string firstName;
+    string middleName;
+    Date birthDate;
+    Address address;
+    string phone;
+
+    vector<int> gradesHW;  
+    vector<int> gradesPr;  
+    vector<int> gradesEx;   
+
+    static int count; 
+
+public:
+    Student() : lastName("NoLast"), firstName("NoFirst"), middleName("NoMiddle"),
+        birthDate(), address(), phone("NoPhone") {
+        count++;
+    }
+
+    Student(string ln, string fn, string mn, Date bd, Address ad, string ph)
+        : lastName(ln), firstName(fn), middleName(mn),
+        birthDate(bd), address(ad), phone(ph) {
+        count++;
+    }
+
+    Student(const Student& other) {
+        lastName = other.lastName;
+        firstName = other.firstName;
+        middleName = other.middleName;
+        birthDate = other.birthDate;
+        address = other.address;
+        phone = other.phone;
+        gradesHW = other.gradesHW;
+        gradesPr = other.gradesPr;
+        gradesEx = other.gradesEx;
+        count++;
+    }
+
+    ~Student() {
+        count--;
+    }
+
+    void setLastName(string ln) { lastName = ln; }
+    void setFirstName(string fn) { firstName = fn; }
+    void setMiddleName(string mn) { middleName = mn; }
+    void setBirthDate(Date bd) { birthDate = bd; }
+    void setAddress(Address ad) { address = ad; }
+    void setPhone(string ph) { phone = ph; }
+
+    string getLastName() const { return lastName; }
+    string getFirstName() const { return firstName; }
+    string getMiddleName() const { return middleName; }
+    Date getBirthDate() const { return birthDate; }
+    Address getAddress() const { return address; }
+    string getPhone() const { return phone; }
+
+    void addHWGrade(int g) { gradesHW.push_back(g); }
+    void addPrGrade(int g) { gradesPr.push_back(g); }
+    void addExGrade(int g) { gradesEx.push_back(g); }
+
+    void printGrades(const vector<int>& v) const {
+        for (int g : v) cout << g << " ";
+        cout << endl;
+    }
+
+    void Print() const {
+        cout << "---------------------------------" << endl;
+        cout << "Student: " << lastName << " " << firstName << " " << middleName << endl;
+        cout << "Birth date: " << birthDate.getDate() << endl;
+        cout << "Address: " << address.getAddress() << endl;
+        cout << "Phone: " << phone << endl;
+        cout << "Grades HW: "; printGrades(gradesHW);
+        cout << "Grades Practice: "; printGrades(gradesPr);
+        cout << "Grades Exams: "; printGrades(gradesEx);
+    }
+
+    static int getCount() {
+        return count;
+    }
+};
+
+int Student::count = 0;
+
+int main() {
+    Date d1(15, 5, 2007);
+    Address a1("Odessa", "Priobrozhenskaya", 10);
+
+    Student s1("Ivanov", "Ivan", "Ivanovych", d1, a1, "123-456");
+    s1.addHWGrade(12);
+    s1.addHWGrade(10);
+    s1.addPrGrade(11);
+    s1.addExGrade(9);
+
+    Student s2("Petrov", "Petro", "Petrovych", Date(1, 1, 2001), Address("Lviv", "Franko", 20), "987-654");
+    s2.addHWGrade(8);
+    s2.addPrGrade(9);
+    s2.addExGrade(10);
+
+    s1.Print();
+    s2.Print();
+
+    cout << "Total students: " << Student::getCount() << endl;
+}
